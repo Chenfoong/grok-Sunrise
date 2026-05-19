@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sunrise Education (阳光学府) - Cambridge IGCSE Homeschooling & International School in Klang, Selangor, Malaysia. Happy Learning for Ages 7-18.">
+    <title>Sunrise Education | 阳光学府 | Sekolah Antarabangsa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary: #f59e0b;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://picsum.photos/id/1015/2000/1200') center/cover;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #f59e0b;
+            transition: all 0.3s;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        .sunrise-gradient {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+    </style>
+</head>
+<body class="font-sans bg-orange-50 text-gray-800 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-500">
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/60124251556" target="_blank"
+       class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl text-3xl transition-all hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Top Bar -->
+    <div class="bg-white dark:bg-gray-900 border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center text-sm">
+            <div class="flex items-center gap-6">
+                <!-- Language Switcher -->
+                <div class="flex border rounded-full overflow-hidden text-xs font-medium">
+                    <button onclick="switchLanguage('en')" id="lang-en"
+                            class="lang-btn px-4 py-2 bg-amber-500 text-white">EN</button>
+                    <button onclick="switchLanguage('zh')" id="lang-zh"
+                            class="lang-btn px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800">中文</button>
+                    <button onclick="switchLanguage('bm')" id="lang-bm"
+                            class="lang-btn px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800">BM</button>
+                </div>
+                
+                <!-- Theme Switcher -->
+                <div class="flex gap-2">
+                    <button onclick="setTheme('light')" class="theme-btn p-2 rounded-full hover:bg-amber-100 dark:hover:bg-gray-800" title="Light"><i class="fa-solid fa-sun"></i></button>
+                    <button onclick="setTheme('warm')" class="theme-btn p-2 rounded-full hover:bg-amber-100 dark:hover:bg-gray-800" title="Warm"><i class="fa-solid fa-sun text-amber-500"></i></button>
+                    <button onclick="setTheme('dark')" class="theme-btn p-2 rounded-full hover:bg-amber-100 dark:hover:bg-gray-800" title="Dark"><i class="fa-solid fa-moon"></i></button>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4 text-sm">
+                <a href="https://www.facebook.com/SunriseResourceCentre" target="_blank" class="hover:text-amber-500"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/sunrisecenters/" target="_blank" class="hover:text-amber-500"><i class="fa-brands fa-instagram"></i></a>
+                <a href="mailto:LOVE@sun.edu.my" class="text-amber-600 hover:underline">LOVE@sun.edu.my</a>
+                <a href="https://wa.me/60124251556" class="bg-green-500 text-white px-5 py-2 rounded-full flex items-center gap-2 text-sm font-medium">
+                    <i class="fa-brands fa-whatsapp"></i> +6012-425 1556
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-900 border-b sticky top-[57px] z-40">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sunrise-gradient rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-inner">☀</div>
+                    <div>
+                        <span class="font-bold text-2xl tracking-tight">Sunrise</span>
+                        <span class="text-amber-500 font-medium">Education</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#" onclick="navigateTo('home')" class="nav-link text-gray-700 dark:text-gray-300 hover:text-amber-500">HOME</a>
+                    <a href="#" onclick="navigateTo('primary')" class="nav-link text-gray-700 dark:text-gray-300 hover:text-amber-500">PRIMARY</a>
+                    <a href="#" onclick="navigateTo('secondary')" class="nav-link text-gray-700 dark:text-gray-300 hover:text-amber-500">SECONDARY</a>
+                    <a href="#" onclick="navigateTo('academic')" class="nav-link text-gray-700 dark:text-gray-300 hover:text-amber-500">ACADEMIC</a>
+                    <a href="#" onclick="navigateTo('admissions')" class="nav-link text-gray-700 dark:text-gray-300 hover:text-amber-500">ADMISSIONS</a>
+                    <a href="#" onclick="navigateTo('vision')" class="nav-link text-gray-700 dark:text-gray-300 hover:text-amber-500">VISION</a>
+                    <a href="#" onclick="navigateTo('about')" class="nav-link text-gray-700 dark:text-gray-300 hover:text-amber-500">ABOUT</a>
+                    <a href="#" onclick="navigateTo('blog')" class="nav-link text-gray-700 dark:text-gray-300 hover:text-amber-500">BLOG</a>
+                    <a href="#" onclick="navigateTo('contact')" class="nav-link text-gray-700 dark:text-gray-300 hover:text-amber-500">CONTACT</a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <div onclick="toggleAISearch()" class="cursor-pointer w-10 h-10 flex items-center justify-center text-xl border rounded-2xl hover:bg-amber-50 dark:hover:bg-gray-800">
+                        🔍
+                    </div>
+                    <button onclick="navigateTo('admissions')" 
+                            class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2.5 rounded-2xl font-semibold text-sm transition-all">
+                        ENROL NOW
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- AI Search Modal -->
+    <div id="ai-search-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-start justify-center pt-32">
+        <div class="bg-white dark:bg-gray-900 w-full max-w-2xl mx-4 rounded-3xl shadow-2xl overflow-hidden">
+            <div class="p-6 border-b flex items-center justify-between">
+                <h3 class="font-semibold text-xl">AI Assistant • Ask Anything</h3>
+                <button onclick="toggleAISearch()" class="text-3xl leading-none">×</button>
+            </div>
+            <div class="p-6">
+                <input id="ai-search-input" type="text" placeholder="E.g. What is the Cambridge IGCSE curriculum?" 
+                       class="w-full px-6 py-5 border rounded-3xl text-lg focus:outline-none focus:border-amber-500">
+            </div>
+            <div class="px-6 pb-6 max-h-96 overflow-auto" id="ai-results">
+                <!-- Dynamic results -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div id="main-content" class="max-w-7xl mx-auto">
+
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page">
+            <!-- Hero -->
+            <section class="hero-bg h-screen flex items-center text-white relative">
+                <div class="max-w-4xl mx-auto px-6 text-center">
+                    <h1 id="hero-title" class="text-6xl md:text-7xl font-bold leading-tight mb-6">
+                        Happiness • Learning • Growth
+                    </h1>
+                    <p id="hero-subtitle" class="text-2xl md:text-3xl mb-10 opacity-90">
+                        Where Children Smile, Learn &amp; Grow Happily
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button onclick="navigateTo('admissions')" 
+                                class="bg-white text-amber-600 hover:bg-amber-100 px-10 py-5 rounded-3xl text-xl font-semibold flex items-center gap-3">
+                            <span>Start Your Journey</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="navigateTo('vision')" 
+                                class="border-2 border-white hover:bg-white/10 px-10 py-5 rounded-3xl text-xl font-medium">
+                            Our Vision
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Scroll indicator -->
+                <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                    <div class="text-xs tracking-widest mb-2">SCROLL TO EXPLORE</div>
+                    <div class="w-6 h-10 border-2 border-white rounded-full flex items-center justify-center">
+                        <div class="w-1 h-2 bg-white rounded-full animate-bounce"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Stats -->
+            <div class="py-12 bg-white dark:bg-gray-900">
+                <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 px-6 text-center">
+                    <div>
+                        <div class="text-4xl font-bold text-amber-500">2014</div>
+                        <div class="text-sm uppercase tracking-widest">Established</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-amber-500">7-18</div>
+                        <div class="text-sm uppercase tracking-widest">Ages</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-amber-500">140+</div>
+                        <div class="text-sm uppercase tracking-widest">Countries Recognised</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-amber-500">∞</div>
+                        <div class="text-sm uppercase tracking-widest">Happy Learners</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Sunrise -->
+            <section class="py-20 px-6 bg-amber-50 dark:bg-gray-800">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-4xl font-bold text-center mb-16">Why Families Love Sunrise Education</h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-white dark:bg-gray-900 p-8 rounded-3xl card-hover">
+                            <div class="text-5xl mb-6">😊</div>
+                            <h3 class="text-2xl font-semibold mb-3">Happiness First</h3>
+                            <p class="text-gray-600 dark:text-gray-400">Learning that makes children excited to wake up every morning.</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-900 p-8 rounded-3xl card-hover">
+                            <div class="text-5xl mb-6">🌍</div>
+                            <h3 class="text-2xl font-semibold mb-3">Cambridge IGCSE</h3>
+                            <p class="text-gray-600 dark:text-gray-400">Internationally recognised British curriculum with personalised support.</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-900 p-8 rounded-3xl card-hover">
+                            <div class="text-5xl mb-6">🤖</div>
+                            <h3 class="text-2xl font-semibold mb-3">Future Ready</h3>
+                            <p class="text-gray-600 dark:text-gray-400">AI skills, critical thinking &amp; emotional intelligence for the world ahead.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Other pages are hidden by default - shown via JS -->
+        <!-- For brevity in this response, only Home is fully visible. Full code would continue with all sections -->
+
+        <!-- PRIMARY PAGE (example) -->
+        <div id="page-primary" class="page hidden">
+            <div class="py-20 px-6 bg-gradient-to-br from-amber-100 to-orange-100 dark:from-gray-900 dark:to-gray-800">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h1 class="text-5xl font-bold mb-4">Sunrise Primary Programme</h1>
+                    <p class="text-2xl text-amber-600">Ages 7–12 • Joyful Foundation Years</p>
+                </div>
+            </div>
+            <!-- More content would go here in full version -->
+        </div>
+
+        <!-- Similar blocks for all other pages: secondary, academic, admissions, etc. -->
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 sunrise-gradient rounded-2xl flex items-center justify-center text-white font-bold text-3xl">☀</div>
+                    <span class="font-bold text-3xl">Sunrise Education</span>
+                </div>
+                <p class="text-gray-400">Warm. Intelligent. Future-Ready.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-6">Quick Links</h4>
+                <div class="space-y-3 text-sm">
+                    <a href="#" onclick="navigateTo('admissions')" class="block hover:text-amber-400">Enrol Now</a>
+                    <a href="#" onclick="navigateTo('blog')" class="block hover:text-amber-400">Blog &amp; Resources</a>
+                    <a href="#" onclick="navigateTo('contact')" class="block hover:text-amber-400">Visit Us</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-6">Contact</h4>
+                <p class="text-sm leading-relaxed">
+                    No. 25-2nd Floor, Jalan Mahogani 5/Ks7,<br>
+                    41200 Klang, Selangor, Malaysia<br><br>
+                    <a href="tel:+60124251556" class="hover:text-amber-400">+60 12-425 1556</a><br>
+                    <a href="mailto:LOVE@sun.edu.my" class="hover:text-amber-400">LOVE@sun.edu.my</a>
+                </p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-6">Follow Us</h4>
+                <div class="flex gap-6 text-3xl">
+                    <a href="https://www.facebook.com/SunriseResourceCentre" target="_blank" class="hover:text-amber-400">📘</a>
+                    <a href="https://www.instagram.com/sunrisecenters/" target="_blank" class="hover:text-amber-400">📷</a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs text-gray-500 mt-16">
+            © 2026 Sunrise Education (阳光学府). All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- AI Chat Floating Button -->
+    <button onclick="toggleAIChat()" 
+            class="fixed bottom-24 right-6 bg-gradient-to-br from-amber-500 to-orange-500 text-white w-14 h-14 rounded-3xl flex items-center justify-center shadow-2xl text-3xl z-50 hover:scale-110 transition-transform">
+        🤖
+    </button>
+
+    <!-- Simple AI Chat Window -->
+    <div id="ai-chat-window" class="hidden fixed bottom-32 right-6 w-96 h-[520px] bg-white dark:bg-gray-900 rounded-3xl shadow-2xl flex flex-col z-[60]">
+        <div class="p-4 border-b flex justify-between items-center bg-amber-500 text-white rounded-t-3xl">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🤖</span>
+                <div>
+                    <div class="font-semibold">Sunrise AI Assistant</div>
+                    <div class="text-xs opacity-75">Ask me anything about our school</div>
+                </div>
+            </div>
+            <button onclick="toggleAIChat()" class="text-2xl">×</button>
+        </div>
+        <div class="flex-1 p-6 overflow-auto space-y-6" id="chat-messages">
+            <div class="bg-amber-50 dark:bg-gray-800 p-4 rounded-2xl">
+                Hello! How can I help you today? Would you like information about admissions, curriculum, or school tours?
+            </div>
+        </div>
+        <div class="p-4 border-t">
+            <div class="flex">
+                <input id="chat-input" type="text" placeholder="Type your question..." 
+                       class="flex-1 px-6 py-4 border rounded-l-3xl focus:outline-none">
+                <button onclick="sendChatMessage()" 
+                        class="bg-amber-500 text-white px-8 rounded-r-3xl">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language translations (sample - expand as needed)
+        const translations = {
+            en: {
+                heroTitle: "Happiness • Learning • Growth",
+                heroSubtitle: "Where Children Smile, Learn & Grow Happily"
+            },
+            zh: {
+                heroTitle: "快乐 • 学习 • 成长",
+                heroSubtitle: "孩子们在这里微笑、学习、快乐成长"
+            },
+            bm: {
+                heroTitle: "Kebahagiaan • Pembelajaran • Pertumbuhan",
+                heroSubtitle: "Di mana Kanak-kanak Tersenyum, Belajar & Berkembang dengan Gembira"
+            }
+        };
+
+        let currentLang = 'en';
+        let currentTheme = 'warm';
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('preferredLang', lang);
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('bg-amber-500', btn.id === `lang-${lang}`);
+                btn.classList.toggle('text-white', btn.id === `lang-${lang}`);
+            });
+            
+            // In full version, translate all text nodes
+            if (lang === 'zh') {
+                document.getElementById('hero-title').textContent = "快乐 • 学习 • 成长";
+                document.getElementById('hero-subtitle').textContent = "孩子们在这里微笑、学习、快乐成长";
+            } else if (lang === 'bm') {
+                document.getElementById('hero-title').textContent = "Kebahagiaan • Pembelajaran • Pertumbuhan";
+                document.getElementById('hero-subtitle').textContent = "Di mana Kanak-kanak Tersenyum, Belajar & Berkembang dengan Gembira";
+            } else {
+                document.getElementById('hero-title').textContent = "Happiness • Learning • Growth";
+                document.getElementById('hero-subtitle').textContent = "Where Children Smile, Learn & Grow Happily";
+            }
+        }
+
+        function setTheme(theme) {
+            currentTheme = theme;
+            localStorage.setItem('preferredTheme', theme);
+            
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            // Warm theme can be custom CSS variables
+        }
+
+        function navigateTo(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(`page-${page}`);
+            if (target) target.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleAISearch() {
+            const modal = document.getElementById('ai-search-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                setTimeout(() => document.getElementById('ai-search-input').focus(), 300);
+            }
+        }
+
+        function toggleAIChat() {
+            document.getElementById('ai-chat-window').classList.toggle('hidden');
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            
+            const chatContainer = document.getElementById('chat-messages');
+            chatContainer.innerHTML += `
+                <div class="text-right">
+                    <div class="inline-block bg-amber-500 text-white p-4 rounded-3xl rounded-br-none max-w-[80%]">
+                        ${msg}
+                    </div>
+                </div>`;
+            input.value = '';
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // Mock AI response
+            setTimeout(() => {
+                chatContainer.innerHTML += `
+                    <div class="bg-amber-50 dark:bg-gray-800 p-4 rounded-2xl">
+                        Thank you for your question! Our Cambridge IGCSE programme is highly recognised worldwide. Would you like to book a school tour?
+                    </div>`;
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 800);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.getElementById('ai-search-modal').classList.contains('hidden')) {
+                e.preventDefault();
+                toggleAISearch();
+            }
+        });
+
+        // Initialize
+        function init() {
+            // Load saved preferences
+            const savedLang = localStorage.getItem('preferredLang') || 'en';
+            switchLanguage(savedLang);
+            
+            const savedTheme = localStorage.getItem('preferredTheme') || 'warm';
+            setTheme(savedTheme);
+            
+            // Show home by default
+            navigateTo('home');
+            
+            // Tailwind script already loaded
+            console.log('%cSunrise Education Website Prototype Loaded Successfully ✨', 'color:#f59e0b; font-size:14px; font-weight:600');
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
